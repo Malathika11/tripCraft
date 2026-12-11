@@ -44,17 +44,43 @@
         <ng-container *ngFor="let card of budgetValue?.selectOption">
             <div class="cls-cardDetails" [ngClass]="{ 'cls-cardSelected': selectedValues?.[card.index] }">
                 <h5 class="cls-cardHeader">
-                    <span class="cls-cardIcon {{ card?.icon }}"></span>
-                    <span class="cls-cardLabel"> {{ card?.label }} </span>
+                    <p>
+                        <span class="cls-cardIcon {{ card?.icon }}"></span>
+                        <span class="cls-cardLabel"> {{ card?.label }} </span>
+                    </p>
+                    <div class="cls-selectedDate-details" *ngIf="selectedValues?.[card.index] as selectedData">
+                        {{ packageDetails?.requestFormValue[card?.dateIndex] | date: 'E dd MMM yyyy' }}
+                    </div>
                 </h5>
                 <ng-container *ngIf="selectedValues?.[card.index] as selectedData">
                     <div class="cls-flightDetail">
-                        <span class="cls-flightName"> {{ selectedData?.name }} </span>
+                        <span class="cls-flightName"> 
+                            <img [src]="'../../../assets/images/' + selectedData.icon" [alt]="selectedData.name">    
+                        </span>
                         <span class="cls-flightSubName"> {{ selectedData?.subName }} </span>
+                    </div>
+                    <div class="cls-flightSector">
+                        <div class="cls-arrivel">
+                            <p class="cls-timing"> {{ selectedData.departureTime }} </p>
+                            <p class="cls-sector"> {{ selectedData.departureSector }} </p>
+                            <!-- <p class="cls-place"> {{ selectedData.departurePlace }} </p> -->
+                        </div>
+                        <div class="cls-stopsDiv">
+                            <p class="cls-stopCount"> {{ selectedData.stopCount }} </p>
+                            <p class="cls-lineIcon">
+                                <span class="cls-line"> </span>
+                                <span class="cls-icon" [ngClass]=" tripTypeValue === 'oneWay' ? 'cls-25-departure' : 'cls-24-arrival' "> </span>
+                            </p>
+                        </div>
+                        <div class="cls-departure">
+                            <p class="cls-timing"> {{ selectedData.arrivelTime }} </p>
+                            <p class="cls-sector"> {{ selectedData.arrivelSector }} </p>
+                            <!-- <p class="cls-place"> {{ selectedData.arrivelPlace }} </p> -->
+                        </div>
                     </div>
                     <div class="cls-flightAmount">
                         <span class="cls-amountType"> {{ selectedData?.amountType }} </span>
-                        <span class="cls-amount"> {{ selectedData?.amount | number }} </span>
+                        <span class="cls-amount"> {{ selectedData?.totalValue | number }} </span>
                     </div>
                 </ng-container>
                 <div class="cls-cardError" *ngIf="!selectedValues?.currentValue?.[card.index] && !selectedValues?.[card.index]">

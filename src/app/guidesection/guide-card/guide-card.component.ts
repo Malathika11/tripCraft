@@ -30,6 +30,13 @@ export class GuideCardComponent implements OnInit {
 
   public toggle(value: boolean) {
     this.needGuide = value;
+    if(value){
+      this.sharedData.setData('Guide' , {
+        selectDetails: [],
+        selectHoleValue: []
+      });
+      this.selectedGuide = {};
+    }
     this.transportSelect.emit(value);
   }
 

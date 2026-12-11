@@ -22,6 +22,8 @@ export class FlightBudgetStatusComponent implements OnChanges {
 
   public loader: boolean = true;
 
+  @Input() public tripTypeValue: any = 'oneWay';
+
   constructor( public router: Router, public tripState: TripStateService){ }
   
   ngOnChanges(changes: SimpleChanges): void {

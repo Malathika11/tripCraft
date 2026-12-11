@@ -16,13 +16,14 @@ export class HotelIncdecComponent implements OnInit, OnChanges {
 
   @Input() public selectHotelDetails: any;
 
-  // ✅ FIX — null allow pannуங்க
   @Input() public selectedGap: Gap | null = null;
 
   @Output() public closePopup = new EventEmitter<any>();
+  
   @Output() public hotelSelected = new EventEmitter<any>();
 
   public nights: number = 1;
+  
   public daysCount: any = { start: 1, end: 1 };
 
   constructor(public sharedData: SharedDataService) { }

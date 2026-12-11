@@ -20,14 +20,16 @@
 
     .cls-btn {
         display: flex;
-        justify-content: space-around;
-
+        justify-content: space-evenly;
+        margin-bottom: 20px;
+        
         button {
             background: unset;
             border: 1px solid #ddd;
             padding: 10px 20px;
             border-radius: 10px;
             font: 14px var(--primaryMedium);
+            width: 40%;
         }
 
         .cls-changepackage {

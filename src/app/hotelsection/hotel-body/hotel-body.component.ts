@@ -85,11 +85,9 @@ export class HotelBodyComponent implements OnInit {
     this.selectedHotel = hotel;
 
     if (this.availableGaps.length === 1) {
-      // ✅ oru gap mattum irундha, direct-ah nights popup ku pogum
       this.selectedGap = this.availableGaps[0];
       this.showPopup = true;
     } else {
-      // ✅ multiple gaps — user muthalla enna gap-ku vேண்டும் nu choose pandанум
       this.showGapSelector = true;
     }
   }

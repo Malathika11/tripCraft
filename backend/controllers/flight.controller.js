@@ -277,13 +277,15 @@ const searchFlights = async (req, res) => {
                         label: 'Outbound',
                         errorValue: 'Select a outbound flight',
                         icon: 'cls-25-departure',
-                        index: 'oneWay'
+                        index: 'oneWay',
+                        dateIndex: 'startDate'
                     },
                     {
                         label: 'Return',
                         errorValue: 'Select a return flight',
                         icon: 'cls-24-arrival',
-                        index: 'roundTrip'
+                        index: 'roundTrip',
+                        dateIndex: 'endDate'
                     }
                 ]
             },

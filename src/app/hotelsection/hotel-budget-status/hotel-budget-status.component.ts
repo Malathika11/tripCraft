@@ -53,16 +53,15 @@ export class HotelBudgetStatusComponent implements OnInit {
 
       if(this.budgetDetails.pageName == data?.key){
         data = data.value;
-        console.log(this.selectedHotel);
-        const existingIndex = this.selectedHotel.findIndex(
-          (hotel: any) =>
-            hotel.hotelName === data.hotelName &&
-            hotel.roomName === data.roomName &&
-            (
-              hotel.days.end + 1 === data.days.start ||  
-              data.days.end + 1 === hotel.days.start      
-            )
+        console.log(this.selectedHotel,data);
+        const existingIndex = this.selectedHotel.findIndex((hotel: any) =>
+          hotel.hotelName === data.hotelName && hotel.roomName === data.roomName &&
+          (
+            hotel.days.end + 1 === data.days.start || data.days.end + 1 === hotel.days.start      
+          )
         );
+        console.log(existingIndex);
+        
 
         if (existingIndex !== -1) {
           const existing = this.selectedHotel[existingIndex];

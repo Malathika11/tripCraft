@@ -109,7 +109,7 @@ router.get('/', async (req, res) => {
     console.error('Home API error:', error);
 
     res.status(500).json({
-      message: 'Failed to load home data',
+      message: 'Failed to load home data and check & connect to aiven',
       error: error.message
     });
   }

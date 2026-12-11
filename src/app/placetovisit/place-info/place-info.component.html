@@ -1,4 +1,4 @@
-<div class="cls-placeOverlay" *ngIf="showInfo">
+<div class="cls-placeOverlay">
     <div class="cls-overlayBg" (click)="closeInfo()"> </div>
     <div class="cls-placeInfo">
         <div class="cls-infoHeader"> 
@@ -59,3 +59,7 @@
         <button class="cls-completeBtn" (click)="complete()"> Complete Booking </button>
     </div>
 </div>
+
+<ng-container *ngIf="showPopup">
+    <app-popup [details]="popupDetails" (emitPopupDetails)="emitPopupDetailsFun($event)"></app-popup>
+</ng-container>

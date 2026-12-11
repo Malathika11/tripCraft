@@ -74,6 +74,7 @@ export class FlightDetailsComponent implements OnInit {
       popupIcon: 'cls-19-wallet',
       header: 'Manage your package budget?',
       description: ' We’ll split your package amount across Flight, Guide, Hotel and Local Visit, weighted by typical trip costs. ',
+      summaryLabel: 'Selected Package',
       packageAmount: this.packageCardDetails.price,
       actions: [
         {

@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonService } from 'src/app/services/common.service';
 
 @Component({
@@ -8,13 +9,12 @@ import { CommonService } from 'src/app/services/common.service';
 })
 export class CostBreakdownComponent implements OnInit {
 
-  public costBreakdown: any[] = this.commonService.costBreakdown;
-
-  public plannedCost = this.commonService.plannedCost;
-
-  constructor(public commonService: CommonService) { }
+  constructor(public commonService: CommonService, public router: Router) { }
 
   ngOnInit(): void {
   }
 
+  public navigateLink(index:any){
+    this.router.navigate([this.commonService.costBreakdown[index].navigateUrl]);
+  }
 }

@@ -35,7 +35,7 @@
                 <app-flight-card [tripTypeValue]="tripType" [formValue]="requestFormValue" [flightDetails]="flightDetailsData" (selectFlightDetails)="selectFlightFun($event)"></app-flight-card>
             </div>
             <div class="cls-budget-container">
-                <app-flight-budget-status [budgetValue]="budgetStatus" [selectedValues]="selectedFlights"></app-flight-budget-status>
+                <app-flight-budget-status [budgetValue]="budgetStatus" [tripTypeValue]="tripType" [selectedValues]="selectedFlights"></app-flight-budget-status>
             </div>
         </div>
     </div>

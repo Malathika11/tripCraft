@@ -8,27 +8,21 @@ import { CommonService } from 'src/app/services/common.service';
 })
 export class DayItineraryComponent implements OnInit {
 
-  public days: any[] = this.commonService.days;
-
   public allExpanded = false;
 
   constructor(public commonService: CommonService) { }
 
   ngOnInit(): void {
-    console.log(this.days);
-    
+    console.log(this.commonService.days);
   }
 
   public toggle(index: number): void {
-
-    this.days[index].expanded = !this.days[index].expanded;
-
+    this.commonService.days[index].expanded = !this.commonService.days[index].expanded;
   }
-
 
   public toggleAll(): void {
     this.allExpanded = !this.allExpanded;
-    this.days.forEach(day => {
+    this.commonService.days.forEach((day:any) => {
       day.expanded = this.allExpanded;
     });
   }

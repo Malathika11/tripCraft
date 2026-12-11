@@ -25,4 +25,6 @@
     </div>
 </div>
 
-<app-place-info [selectedPlaces]="selectedPlaces" [itineraryValue]="visitCard.itinerary" [showInfo]="showMyTrip" (closeInfoChange)="showMyTrip = $event"></app-place-info>
+<ng-container *ngIf="showMyTrip">
+    <app-place-info [selectedPlaces]="selectedPlaces" [itineraryValue]="visitCard?.itinerary" (closeInfoChange)="showMyTrip = $event"></app-place-info>
+</ng-container>

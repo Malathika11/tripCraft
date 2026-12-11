@@ -7,7 +7,7 @@
         </button>
     </div>
     <div class="cls-timeline">
-        <div class="cls-timelineItem" *ngFor="let day of days; let i = index" >
+        <div class="cls-timelineItem" *ngFor="let day of commonService.days; let i = index" >
             <div class="cls-dayNumber" [class.completed]="day.activitiesCount > 0" >
                 {{ day.day }}
             </div>

@@ -38,11 +38,11 @@ export class CommonService {
 
     public tripDetails: any = {};
 
-    totalBudget = 300000;
+    public totalBudget = 300000;
 
-    costBreakdown: any;
+    public costBreakdown: any;
 
-    days: any;
+    public days: any;
 
     public formatDate(dateStr: string, withWeekday = false): string {
         if (!dateStr) return '';
@@ -56,19 +56,22 @@ export class CommonService {
         return full ? full.split(',')[0].trim() : '';
     }
 
-    // ---------- main loader ----------
     public loadFromSession() {
         const requestFormValue = this.tripState.get<any>('requestFormValue');
         const packageCardDetails = this.tripState.get<any>('packageCardDetails');
         const flightDeails = this.tripState.get<any>('flightDeails');
         const transportDetails = this.tripState.get<any>('transportDetails');
+        const guideDetails = this.tripState.get<any>('guideDetails');
         const hotelValue = this.tripState.get<any[]>('hotelValue') || [];
         const visitPlace = this.tripState.get<any>('visitPlace') || {};
-
+        const transportOrGuide = guideDetails ? guideDetails : transportDetails;
+        const textType = guideDetails ? 'guide' : 'transport';
+        console.log('transportOrGuide',transportOrGuide, textType);
+        
         this.buildTripDetails(requestFormValue);
         this.buildTotalBudget(packageCardDetails);
-        this.buildCostBreakdown(requestFormValue, flightDeails, transportDetails, hotelValue, visitPlace);
-        this.buildDays(requestFormValue, flightDeails, transportDetails, hotelValue, visitPlace);
+        this.buildCostBreakdown(requestFormValue, flightDeails, transportOrGuide, hotelValue, visitPlace, textType);
+        this.buildDays(requestFormValue, flightDeails, transportOrGuide, hotelValue, visitPlace);
     }
 
     // ---------- tripDetails ----------
@@ -103,11 +106,11 @@ export class CommonService {
     }
 
     // ---------- costBreakdown ----------
-    public buildCostBreakdown(requestFormValue: any, flightDeails: any, transportDetails: any, hotelValue: any[], visitPlace: any): void {
-        console.log(requestFormValue, flightDeails, transportDetails,hotelValue);
+    public buildCostBreakdown(requestFormValue: any, flightDeails: any, transportOrGuide: any, hotelValue: any[], visitPlace: any, textType:any): void {
+        console.log(requestFormValue, flightDeails, transportOrGuide,hotelValue);
         
-        const flightAmount = (flightDeails?.oneWay?.amount || 0) + (flightDeails?.roundTrip?.amount || 0);
-        const transportAmount = transportDetails?.totalCost || 0;
+        const flightAmount = (flightDeails?.oneWay?.totalValue || 0) + (flightDeails?.roundTrip?.totalValue || 0);
+        const transportAmount = transportOrGuide?.totalCost || 0;
         const hotelAmount = this.getHotelTotal(hotelValue);
         const visitingAmount = this.getVisitingPlacesTotal(visitPlace);
         const pct = (amt: number, splitAmount: number) => splitAmount > 0 ? Math.round((amt / splitAmount) * 100) : 0;
@@ -120,28 +123,28 @@ export class CommonService {
         this.costBreakdown = [
             {
                 type: 'Flight', icon: 'cls-61-flight', amount: flightAmount, percentage: pct(flightAmount, requestFormValue.breakdownForm.amountflight),
-                description: `${fromCity} ↔ ${toCity}`, status: 'Edit allocation', className: 'flight'
+                description: `${fromCity} ↔ ${toCity}`, status: 'Edit allocation', className: 'flight', navigateUrl: '/flight'
             },
             {
-                type: 'Transport', icon: 'cls-52-bus', amount: transportAmount, percentage: pct(transportAmount, requestFormValue.breakdownForm.amountguide),
-                description: `${transportDetails?.tripDays ?? 0} days · full-trip package`, status: 'Edit allocation', className: 'transport'
+                type: textType == 'guide' ? 'Guide' : 'Transport', icon: textType == 'guide' ? 'cls-22-single-person' : 'cls-52-bus', amount: transportAmount, percentage: pct(transportAmount, requestFormValue.breakdownForm.amountguide),
+                description: `${transportOrGuide?.tripDays ?? 0} days · full-trip package`, status: 'Edit allocation', className: textType == 'guide' ? 'guide' : 'transport', navigateUrl: '/' + textType
             },
             {
                 type: 'Hotel', icon: 'cls-51-hotel', amount: hotelAmount, percentage: pct(hotelAmount, requestFormValue.breakdownForm.amounthotel),
                 description: hotelAmount > 0 ? `${hotelValue.length} stay${hotelValue.length > 1 ? 's' : ''} booked` : 'Not selected yet',
-                status: 'Edit allocation', className: 'hotel'
+                status: 'Edit allocation', className: 'hotel', navigateUrl: '/hotel'
             },
             {
                 type: 'Visiting places', icon: 'cls-58-location', amount: visitingAmount, percentage: pct(visitingAmount, requestFormValue.breakdownForm.amountvisitingPlaces),
-                description: `${plannedDays} of ${totalDays} days planned`, status: 'Edit allocation', className: 'visiting'
+                description: `${plannedDays} of ${totalDays} days planned`, status: 'Edit allocation', className: 'visiting', navigateUrl: '/visitPlace'
             }
         ];
-        console.log(this.costBreakdown);
+        console.log('this.costBreakdown',this.costBreakdown);
         
     }
 
     // ---------- days ----------
-    public buildDays(requestFormValue: any, flightDeails: any, transportDetails: any, hotelValue: any[], visitPlace: any): void {
+    public buildDays(requestFormValue: any, flightDeails: any, transportOrGuide: any, hotelValue: any[], visitPlace: any): void {
         const totalDays = requestFormValue?.totalDays || 0;
         const start = requestFormValue?.startDate ? new Date(requestFormValue.startDate) : null;
 
@@ -153,7 +156,8 @@ export class CommonService {
             const dayPlaces = (visitPlace?.[dayNumber] || []) as any[];
             const isRestDay = dayPlaces.some(p => p.restFlag);
             const realPlaces = dayPlaces.filter(p => !p.restFlag);
-
+            console.log(dayNumber,dateObj,dayPlaces, isRestDay, realPlaces);
+            
             const activities: any[] = [];
 
             // i) flight — arrival on day 1, return on last day
@@ -165,24 +169,16 @@ export class CommonService {
                     amount: f.amount, className: 'flight'
                 });
             }
-            if (dayNumber === totalDays && flightDeails?.roundTrip) {
-                const f = flightDeails.roundTrip;
-                activities.push({
-                    icon: 'cls-61-flight', title: `Return ${f.departureSector} → ${f.arrivelSector}`,
-                    description: `${f.subName} · ${f.departureTime} · ${f.stopType} · ${f.stopCount}`,
-                    amount: f.amount, className: 'flight'
-                });
-            }
             console.log('flight', dayNumber,activities);
             
             // ii) transport / guide pickup — shown once, on the pickup day (defaults to day 1)
-            const transportPickupDay = transportDetails?.pickupDay || 1;
-            if (transportDetails && dayNumber === transportPickupDay) {
+            const transportPickupDay = transportOrGuide?.pickupDay || 1;
+            if (transportOrGuide && dayNumber === transportPickupDay) {
                 activities.push({
                     icon: 'cls-52-bus',
-                    title: transportDetails.guideName ? `Guide pickup — ${transportDetails.guideName}` : 'Transport / Taxi package pickup',
-                    description: `${transportDetails.vehicleType || 'Private vehicle'} · ${transportDetails.tripDays ?? totalDays} days package`,
-                    amount: transportDetails.totalCost || 0, className: 'transport'
+                    title: transportOrGuide.guideName ? `Guide pickup — ${transportOrGuide.guideName}` : 'Transport / Taxi package pickup',
+                    description: `${transportOrGuide.vehicleType || 'Private vehicle'} · ${transportOrGuide.tripDays ?? totalDays} days package`,
+                    amount: transportOrGuide.totalCost || 0, className: 'transport'
                 });
             }
 
@@ -208,6 +204,16 @@ export class CommonService {
             });
 
             console.log('place', dayNumber,activities);
+
+            if (dayNumber === totalDays && flightDeails?.roundTrip) {
+                const f = flightDeails.roundTrip;
+                activities.push({
+                    icon: 'cls-61-flight', title: `Return ${f.departureSector} → ${f.arrivelSector}`,
+                    description: `${f.subName} · ${f.departureTime} · ${f.stopType} · ${f.stopCount}`,
+                    amount: f.amount, className: 'flight'
+                });
+            }
+            console.log('flight return', dayNumber,activities);
 
             return {
                 day: dayNumber,

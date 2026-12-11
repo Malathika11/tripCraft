@@ -13,8 +13,6 @@ export class PlaceInfoComponent implements OnInit {
   
   @Output() public closeInfoChange = new EventEmitter<any>();
 
-  @Input() public showInfo = false;
-
   public totalAmount = 0;
 
   public budgetPercentage:any;
@@ -24,6 +22,10 @@ export class PlaceInfoComponent implements OnInit {
   @Input() public itineraryValue:any;
 
   public dayNumbers: number[] = [];
+
+  public popupDetails:any;
+
+  public showPopup:boolean = false;
 
   constructor(public tripState: TripStateService, public router: Router) {}
 
@@ -45,7 +47,6 @@ export class PlaceInfoComponent implements OnInit {
   }
 
   public closeInfo() {
-    this.showInfo = false;
     this.closeInfoChange.emit(false);
   }
 
@@ -62,8 +63,49 @@ export class PlaceInfoComponent implements OnInit {
   }
 
   public complete(){
+    const missingDays: number[] = [];
+
+    for (let day = 1; day <= this.dayNumbers.length; day++) {
+      const activities = this.itineraryValue[day];
+      console.log(activities);
+      
+      if (!activities || activities?.length == 0) {
+        missingDays.push(day);
+      }
+    }
+    if (missingDays.length) {
+      this.showPopup = true;
+      this.popupDetails = {
+        popupIcon: 'cls-58-location',
+        header: 'Some days are still unplanned',
+        description: 'You haven’t selected activities for all days. Select them now, or choose No to continue and add them later from the itinerary.',
+        summaryLabel: 'Unplanned Days - ' + missingDays ,
+        actions: [
+          {
+            label: 'No, I’ll add later',
+            index: 'no'
+          },
+          {
+            label: 'Yes, select now',
+            index: 'yes'
+          }
+        ]
+      }
+      return;
+    }
+    this.navigateFun();
+  }
+
+  public emitPopupDetailsFun(event:any){
+    this.showPopup = false;
+    console.log(event);
+    if(event == 'yes'){
+      this.navigateFun();
+    }
+  }
+
+  public navigateFun(){
     this.tripState.set('visitPlace', this.itineraryValue);
     this.router.navigate(['/itinerary']);
   }
-
 }

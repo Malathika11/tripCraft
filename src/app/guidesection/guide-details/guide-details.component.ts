@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from 'src/app/services/api.service';
+import { SharedDataService } from 'src/app/services/shared-data.service';
 import { TripStateService } from 'src/app/services/trip-state.service';
 
 @Component({
@@ -27,7 +28,7 @@ export class GuideDetailsComponent implements OnInit {
 
   public packageValue:any;
 
-  constructor(public apiService: ApiService, public tripState: TripStateService) { }
+  constructor(public apiService: ApiService, public tripState: TripStateService, public sharedData: SharedDataService) { }
 
   ngOnInit(): void {
     this.formValues = this.tripState.get<any>('requestFormValue') || {};
@@ -57,6 +58,8 @@ export class GuideDetailsComponent implements OnInit {
   }
 
   public transportSelection(event:any){
+    console.log(event);
+    
     if(!event){
       this.budgetStatusDetails = {
         budget: 0,
@@ -65,9 +68,21 @@ export class GuideDetailsComponent implements OnInit {
         routerLabel: 'transportDetails',
         routerURL: 'hotel'
       }
-      this.budgetStatusDetails.budget = this.formValues.budget;
-      this.budgetStatusDetails.limit = this.formValues.breakdownForm.amountguide;
+      this.sharedData.setData('Transport',{
+        selectDetails: [],
+        selectHoleValue: []
+      });
+    }else{
+      this.budgetStatusDetails = {
+        budget: 0,
+        limit: 0,
+        pageName: 'Guide',
+        routerLabel: 'guideDetails',
+        routerURL: 'hotel'
+      }
     }
+    this.budgetStatusDetails.budget = this.formValues.budget;
+    this.budgetStatusDetails.limit = this.formValues.breakdownForm.amountguide;
   }
 
 }

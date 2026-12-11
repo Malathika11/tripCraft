@@ -123,15 +123,83 @@
             margin-bottom: 15px;
             &.cls-cardSelected{
                 background: rgb(236 244 253);
+                padding: 10px 15px;
                 .cls-cardHeader{
-                    color: blue;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    p{
+                        margin: 0;
+                        span{
+                            color: blue;
+                        }
+                    }
+                    .cls-selectedDate-details{
+                        font: 12px var(--primaryBold);
+                    }
                 }
                 .cls-flightDetail{
-                    display: grid;
-                    margin: 10px 0px 5px;
-                    span{
+                    // display: grid;
+                    margin: 10px 0px;
+                    .cls-flightName{
+                        img{
+                            width: 30px;
+                            height: 30px;
+                            margin-right: 10px;
+                        }
+                    }
+                    .cls-flightSubName{
                         font: 13px var(--primaryMedium);
                         margin-bottom: 3px;
+                    }
+                }
+                .cls-flightSector{
+                    display: flex;
+                    justify-content: space-between;
+                    margin: 20px 0;
+                    .cls-arrivel,.cls-departure{
+                        p{
+                            margin: 0px;
+                        }
+                        .cls-timing{
+                            font: 16px var(--primaryBold);
+                        }
+                        .cls-sector{
+                            font: 12px var(--primaryRegular);
+                            color: #7a7a7a;
+                        }
+                        .cls-place{
+                            font: 11px var(--primaryRegular);
+                            color: #7a7a7a;
+                        }
+                    }
+                    .cls-departure{
+                        text-align: right;
+                    }
+                    .cls-stopsDiv{
+                        width: 35%;
+                        text-align: center;
+                        align-content: center;
+                        .cls-stopCount{
+                            font: 12px var(--primaryRegular);
+                            margin: 10px;
+                        }
+                        .cls-lineIcon{
+                            margin: 0px;
+                            position: relative;
+                            .cls-line{
+                                border: 0.1px solid #ccc;
+                                width: 100%;
+                                display: block;
+                            }
+                            .cls-icon{
+                                position: absolute;
+                                top: -11px;
+                                background: rgb(236, 244, 253);
+                                padding: 3px;
+                                left: 30px;
+                            }
+                        }
                     }
                 }
                 .cls-flightAmount{
